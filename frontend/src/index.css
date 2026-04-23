@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  background-color: theme(colors.cream.DEFAULT);
+  color: theme(colors.graphite.DEFAULT);
+  font-family: theme(fontFamily.sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle paper-grain texture — gives the cream background depth */
+body {
+  background-image:
+    radial-gradient(at 20% 10%, rgba(194, 65, 12, 0.04) 0px, transparent 50%),
+    radial-gradient(at 80% 90%, rgba(15, 118, 110, 0.035) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Tabular-numerals on every metric number */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Smooth underline-on-hover for links in narrative */
+.link-underline {
+  text-decoration: underline;
+  text-decoration-color: theme(colors.cream.200);
+  text-underline-offset: 3px;
+  transition: text-decoration-color .2s ease;
+}
+.link-underline:hover { text-decoration-color: theme(colors.ember.DEFAULT); }
